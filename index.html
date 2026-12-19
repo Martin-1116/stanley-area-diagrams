@@ -72,6 +72,21 @@
   .challengeGrid{display:grid;grid-template-columns:1fr;gap:0}
   .backRow{margin-bottom:12px}
 
+  /* ---------- 挑戰二級專區 ---------- */
+  .level2Btn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;color:#fff;
+    background:linear-gradient(120deg,#450a0a 0%,#991b1b 55%,#b45309 100%);
+    border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .level2Btn .flame{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;letter-spacing:1px;color:#fde68a}
+  .level2Btn .ct{flex:1;min-width:0}
+  .level2Btn .ct b{display:block;font-size:25px;font-weight:900;letter-spacing:2px;line-height:1.25}
+  .level2Btn .ct span{display:block;font-size:15px;font-weight:700;opacity:.92;line-height:1.45;margin-top:2px}
+  .level2Btn .go{font-size:26px;font-weight:900}
+  .level2Head{background:linear-gradient(120deg,#450a0a 0%,#991b1b 55%,#b45309 100%);color:#fff;
+    border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .level2Head h2{margin:0;font-size:28px;font-weight:900;letter-spacing:2px}
+  .level2Head p{margin:6px 0 0;font-size:16px;font-weight:700;line-height:1.55;opacity:.94}
+
   /* ---------- 題目頁 ---------- */
   .stage{max-width:600px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;
     padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
@@ -553,6 +568,202 @@ function svgC10(s,H){
   return g + "</svg>";
 }
 
+/* ================= 挑戰二級 SVG ================= */
+/* 二級1 十字形 直條6x18 橫條16x6 */
+function svgD1(s,H){
+  var g = svgOpen();
+  var base = s>=4 ? "teal" : "gray";
+  g += '<polygon class="shape '+base+'" points="144,42 216,42 216,114 276,114 276,186 216,186 216,258 144,258 144,186 84,186 84,114 144,114"/>';
+  if(s>=1 && s<4) g += '<rect class="shape '+(s>=3?"teal":"pink")+'" x="84" y="114" width="60" height="72"/>'
+    + '<rect class="shape '+(s>=3?"teal":"pink")+'" x="216" y="114" width="60" height="72"/>';
+  if(s>=2 && s<4) g += '<rect class="shape orange" x="144" y="42" width="72" height="216"/>';
+  if(s<4) g += '<line class="guide" x1="84" y1="192" x2="84" y2="270"/>'
+    + '<line class="guide" x1="276" y1="192" x2="276" y2="270"/>';
+  g += N(H,180,30,"6", s>=2?"numBlue":"") + N(H,124,86,"18", s>=2?"numGreen":"")
+     + N(H,180,290,"16") + N(H,298,160,"6", s>=3?"numGreen":"");
+  if(s===1) g += N(H,114,160,"5","numRed") + N(H,246,160,"5","numRed");
+  if(s>=2) g += W(180,86,"108");
+  if(s>=3) g += W(114,160,"30") + W(246,160,"30");
+  if(s>=4) g += W(180,160,"168");
+  return g + "</svg>";
+}
+/* 二級2 不等寬邊框 外24x16 內18x11 */
+function svgD2(s,H){
+  var g = svgOpen();
+  var frame = s>=3 ? "teal" : (s>=1 ? "sky" : "gray");
+  g += '<rect class="shape '+frame+'" x="45" y="55" width="270" height="180"/>'
+     + '<rect class="shape '+(s===2?"yellow":"white")+'" x="70" y="75" width="203" height="124"/>';
+  if(s===1) g += '<rect x="45" y="55" width="270" height="180" fill="none" stroke="#2563eb" stroke-width="6" class="pop"/>';
+  if(s===2) g += '<rect x="70" y="75" width="203" height="124" fill="none" stroke="#e11d48" stroke-width="5" class="pop"/>';
+  g += N(H,180,264,"24", s===1?"numBlue":"") + N(H,334,152,"16", s===1?"numGreen":"")
+     + N(H,171,104,"18", s>=2?"numBlue":"") + N(H,248,145,"11", s>=2?"numGreen":"");
+  if(s===1) g += W(160,160,"384");
+  if(s===2) g += W(160,160,"198");
+  if(s>=3) g += W(180,226,"186");
+  return g + "</svg>";
+}
+/* 二級3 梯形210 高14 上12 反推下底18 扣白 */
+function svgD3(s,H){
+  var g = svgOpen();
+  var fill = s>=4 ? "teal" : (s>=1 ? "sky" : "gray");
+  g += '<polygon class="shape '+fill+'" points="102,55 258,55 297,237 63,237"/>'
+     + '<polygon class="shape '+(s===3?"yellow":"white")+'" points="180,55 63,237 297,237"/>';
+  if(s===1) g += '<line class="base pop" x1="102" y1="55" x2="258" y2="55"/>';
+  if(s>=2) g += '<line class="height pop" x1="258" y1="55" x2="258" y2="237"/>' + RA(258,237,-1,-1);
+  if(s===3) g += '<line class="base pop" x1="63" y1="237" x2="297" y2="237"/>';
+  g += N(H,180,40,"12", s>=1?"numBlue":"") + N(H,320,152,"14", s>=2?"numGreen":"");
+  if(s<2) g += N(H,180,268,"?","numRed");
+  else g += N(H,180,268,"18","numBlue");
+  if(s<=1 && !H) g += W(180,125,"面積 210");
+  if(s===3) g += W(180,175,"126");
+  if(s>=4) g += W(180,165,"84");
+  return g + "</svg>";
+}
+/* 二級4 平行四邊形20x12 雙白三角形8與6 */
+function svgD4(s,H){
+  var g = svgOpen();
+  var fill = s>=4 ? "teal" : (s>=1 ? "sky" : "gray");
+  g += '<polygon class="shape '+fill+'" points="90,93 310,93 270,225 50,225"/>'
+     + '<polygon class="shape '+(s>=2?"yellow":"white")+'" points="140,93 70,225 158,225"/>'
+     + '<polygon class="shape '+(s>=3?"pink":"white")+'" points="235,93 185,225 251,225"/>';
+  if(s>=1) g += '<line class="height pop" x1="90" y1="93" x2="90" y2="225"/>' + RA(90,225,1,-1)
+    + '<line class="base pop" x1="50" y1="225" x2="270" y2="225"/>';
+  g += N(H,160,256,"20", s>=1?"numBlue":"") + N(H,66,166,"12", s>=1?"numGreen":"")
+     + N(H,114,212,"8", s>=2?"numRed":"") + N(H,218,212,"6", s>=3?"numRed":"");
+  if(s===1) g += W(186,132,"240");
+  if(s>=2) g += W(114,172,"48");
+  if(s>=3) g += W(218,172,"36");
+  if(s>=4) g += W(186,128,"156");
+  return g + "</svg>";
+}
+/* 二級5 三條路 36x24 直路3x2 橫路4 */
+function svgD5(s,H){
+  var g = svgOpen();
+  var fill = s>=5 ? "teal" : (s>=4 ? "sky" : "gray");
+  function piece(x,y,ox,oy){
+    var tx = ox[Math.min(s,ox.length-1)], ty = oy[Math.min(s,oy.length-1)];
+    return '<g class="piece slidePiece" data-ox="'+ox.join(",")+'" data-oy="'+oy.join(",")+'"'
+      + ' style="transform:translate('+tx+'px,'+ty+'px)">'
+      + '<rect class="shape '+fill+'" x="'+x+'" y="'+y+'" width="80" height="80"/></g>';
+  }
+  var ox1=[0,0,0,0,0,0], ox2=[0,0,-24,-24,-24,-24], ox3=[0,0,-24,-48,-48,-48];
+  var oy1=[0,0,0,0,0,0], oy2=[0,0,0,0,-32,-32];
+  g += piece(35,55,ox1,oy1) + piece(139,55,ox2,oy1) + piece(243,55,ox3,oy1);
+  g += piece(35,167,ox1,oy2) + piece(139,167,ox2,oy2) + piece(243,167,ox3,oy2);
+  if(s<2) g += '<rect class="road" x="115" y="55" width="24" height="192"/>';
+  if(s<3) g += '<rect class="road" x="'+(s<2?219:195)+'" y="55" width="24" height="192"/>';
+  if(s<4) g += '<rect class="road" x="35" y="135" width="'+(s<2?288:(s===2?264:240))+'" height="32"/>';
+  if(s===1) g += arrowL(292,95,52) + arrowU(75,238,52);
+  if(s>=5) g += '<line class="base pop" x1="35" y1="215" x2="275" y2="215"/>'
+    + '<line class="height pop" x1="275" y1="55" x2="275" y2="215"/>' + RA(275,215,-1,-1);
+  if(s<2) g += N(H,179,38,"36");
+  else if(s===2) g += N(H,167,38,"33","numBlue");
+  else g += N(H,155,38,"30","numBlue");
+  if(s<4) g += N(H,342,158,"24");
+  else g += N(H,298,142,"20","numGreen");
+  if(s<2) g += N(H,127,86,"3","numRed");
+  if(s<3) g += N(H,(s<2?231:207),86,"3","numRed");
+  if(s<4) g += N(H,56,160,"4","numRed");
+  if(s>=5) g += W(155,145,"600");
+  return g + "</svg>";
+}
+/* 二級6 階梯反推層高 寬18/12/6 總216 */
+function svgD6(s,H){
+  var g = svgOpen();
+  g += '<rect class="shape '+(s>=4?"teal":(s>=1?"orange":"gray"))+'" x="60" y="183" width="216" height="72"/>'
+     + '<rect class="shape '+(s>=4?"teal":(s>=1?"sky":"gray"))+'" x="60" y="111" width="144" height="72"/>'
+     + '<rect class="shape '+(s>=4?"teal":(s>=1?"pink":"gray"))+'" x="60" y="39" width="72" height="72"/>';
+  if(s>=2) g += '<line class="height pop" x1="292" y1="183" x2="292" y2="255"/>'
+    + '<line class="guide" x1="276" y1="183" x2="300" y2="183"/>'
+    + '<line class="guide" x1="276" y1="255" x2="300" y2="255"/>'
+    + N(H,316,228,"6","numGreen");
+  g += N(H,96,28,"6", s>=1?"numBlue":"") + N(H,172,102,"12", s>=1?"numBlue":"")
+     + N(H,168,284,"18", s>=1?"numBlue":"");
+  if(s===0 && !H) g += W(168,228,"總面積 216");
+  if(s===1) g += W(168,228,"216");
+  if(s>=3) g += W(96,84,"36") + W(132,156,"72") + W(168,228,"108");
+  return g + "</svg>";
+}
+/* 二級7 頂點移動 梯形14/24/10 白三角形24x10 */
+function svgD7(s,H){
+  var g = svgOpen();
+  var fill = s>=4 ? "teal" : (s>=2 ? "sky" : "gray");
+  g += '<polygon class="shape '+fill+'" points="106,70 253,70 306,200 54,200"/>';
+  if(s===1){
+    g += '<polygon class="shape yellow" points="106,70 54,200 306,200">'
+       + '<animate attributeName="points" dur="3.2s" repeatCount="indefinite"'
+       + ' values="106,70 54,200 306,200;253,70 54,200 306,200;106,70 54,200 306,200"/></polygon>'
+       + '<circle cx="106" cy="70" r="8" fill="#e11d48">'
+       + '<animate attributeName="cx" dur="3.2s" repeatCount="indefinite" values="106;253;106"/></circle>';
+  } else {
+    g += '<polygon class="shape '+(s===3?"yellow":"white")+'" points="180,70 54,200 306,200"/>';
+  }
+  if(s>=2) g += '<line class="height pop" x1="253" y1="70" x2="253" y2="200"/>' + RA(253,200,-1,-1);
+  if(s===3) g += '<line class="base pop" x1="54" y1="200" x2="306" y2="200"/>';
+  g += N(H,180,52,"14", s>=2?"numBlue":"") + N(H,180,232,"24", s>=2?"numBlue":"")
+     + N(H,328,142,"10", s>=2?"numGreen":"");
+  if(s===2) g += W(180,152,"190");
+  if(s===3) g += W(180,152,"120");
+  if(s>=4) g += W(180,152,"70");
+  return g + "</svg>";
+}
+/* 二級8 小數複合 6.4x3.5 + 7.5x4.8/2 */
+function svgD8(s,H){
+  var g = svgOpen();
+  var para = s>=1 ? "orange" : "gray", tri = s>=1 ? "teal" : "gray";
+  g += '<polygon class="shape '+para+'" points="100,210 165,105 75,75 10,180"/>';
+  g += '<polygon class="shape '+tri+'" points="165,105 100,210 290,210"/>';
+  if(s===1) g += '<line class="cut pop" x1="100" y1="210" x2="165" y2="105"/>';
+  if(s===2) g += '<line class="height pop" x1="68" y1="117" x2="132" y2="157"/>'
+    + '<polyline class="ra pop" points="118,146 132,162 146,148"/>'
+    + '<line class="base pop" x1="100" y1="210" x2="165" y2="105"/>';
+  if(s>=3) g += '<line class="height pop" x1="165" y1="105" x2="165" y2="210"/>' + RA(165,210,1,-1)
+    + '<line class="base pop" x1="100" y1="210" x2="290" y2="210"/>';
+  g += N(H,152,148,"6.4", s===2?"numBlue":"") + N(H,52,108,"3.5", s===2?"numGreen":"")
+     + N(H,195,242,"7.5", s>=3?"numBlue":"") + N(H,192,162,"4.8", s>=3?"numGreen":"");
+  if(s>=2) g += W(82,168,"22.4");
+  if(s>=3) g += W(228,192,"18");
+  return g + "</svg>";
+}
+/* 二級9 單位換算 梯形120/180/80 扣白 換公頃 */
+function svgD9(s,H){
+  var g = svgOpen();
+  var fill = s>=3 ? "teal" : (s>=1 ? "sky" : "gray");
+  g += '<polygon class="shape '+fill+'" points="102,55 258,55 297,207 63,207"/>'
+     + '<polygon class="shape '+(s===2?"yellow":"white")+'" points="180,55 63,207 297,207"/>';
+  if(s>=1) g += '<line class="height pop" x1="258" y1="55" x2="258" y2="207"/>' + RA(258,207,-1,-1);
+  if(s===2) g += '<line class="base pop" x1="63" y1="207" x2="297" y2="207"/>';
+  g += N(H,180,40,"120", s>=1?"numBlue":"") + N(H,180,238,"180", s>=1?"numBlue":"")
+     + N(H,320,138,"80", s>=1?"numGreen":"");
+  if(s===1) g += W(180,150,"12000");
+  if(s===2) g += W(180,150,"7200");
+  if(s===3) g += W(180,150,"4800");
+  if(s>=4 && !H) g += '<text class="num numRed pop" x="180" y="150">0.48 公頃</text>';
+  return g + "</svg>";
+}
+/* 二級10 重疊正方形 10與7 重疊3x4 */
+function svgD10(s,H){
+  var g = svgOpen("0 0 360 300");
+  var fillA = s>=5 ? "teal" : (s>=1 ? "orange" : "gray");
+  var fillB = s>=5 ? "teal" : (s>=2 ? "sky" : "gray");
+  g += '<rect class="shape '+fillA+'" x="45" y="45" width="160" height="160"/>'
+     + '<rect class="shape '+fillB+'" x="157" y="141" width="112" height="112"/>';
+  if(s===0) g += '<rect x="157" y="141" width="48" height="64" fill="#64748b" stroke="#33415c" stroke-width="2.2" stroke-dasharray="6 4"/>';
+  if(s===1) g += '<rect class="shape orange" x="157" y="141" width="48" height="64"/>';
+  if(s===2) g += '<rect class="shape purple pop" x="157" y="141" width="48" height="64"/>';
+  if(s===3 || s===4) g += '<rect class="shape yellow pop" x="157" y="141" width="48" height="64" stroke="#e11d48" stroke-width="5"/>';
+  if(s>=5) g += '<rect x="157" y="141" width="48" height="64" fill="none" stroke="#33415c" stroke-width="2.2" stroke-dasharray="6 4"/>';
+  g += N(H,125,32,"10", s>=1?"numBlue":"") + N(H,27,132,"10", s>=1?"numGreen":"")
+     + N(H,213,282,"7", s>=2?"numBlue":"") + N(H,288,204,"7", s>=2?"numGreen":"")
+     + N(H,181,130,"3", s>=3?"numRed":"") + N(H,224,180,"4", s>=3?"numRed":"");
+  if(s>=4) g += N(H,237,130,"4","numBlue") + N(H,288,238,"3","numBlue");
+  if(s>=1 && s<5) g += W(102,118,"100");
+  if(s>=2 && s<5) g += W(236,232,"49");
+  if(s>=3) g += W(181,184,"12");
+  if(s>=5) g += W(102,118,"137");
+  return g + "</svg>";
+}
+
 /* ================= 題目資料 ================= */
 var PROBLEMS = [
  {label:"第1頁 (1)", move:0, desc:"平行四邊形 ＋ 三角形", svg:svgP1, steps:[
@@ -684,11 +895,76 @@ var CHALLENGES = [
    {t:"扣掉重複", f:"96 + 60 − 12 = 144 cm²", ask:"96 加 60 再扣重疊 12，總面積是多少？"}]}
 ];
 
+/* ================= 挑戰二級資料 ================= */
+var LEVEL2 = [
+ {label:"二級 1", sub:"十字形 · 先推左右伸出", desc:"十字形，先推左右各伸多少", stars:"★★★", svg:svgD1, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"直條寬 6、高 18，橫條寬 16、高 6。左右兩邊各伸出去多少，圖上沒標喔。"},
+   {t:"推左右伸出", f:"(16 − 6) ÷ 2 = 5", ask:"橫條 16 扣掉直條寬 6，剩 10 是左右兩邊合起來的，一邊是多少？"},
+   {t:"算直條", f:"6 × 18 = 108", ask:"先算中間直條：寬 6 乘高 18。"},
+   {t:"算左右兩塊", f:"5 × 6 × 2 = 60", ask:"一邊伸出 5、高 6，一塊 30，兩塊多少？"},
+   {t:"全部相加", f:"108 + 60 = 168 cm²", ask:"直條加左右兩塊，十字形總面積多少？"}]},
+ {label:"二級 2", sub:"不等寬邊框 · 整塊扣內白", desc:"邊框不等寬，外框扣內白", stars:"★★★", svg:svgD2, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"邊框每邊寬一樣嗎？左邊窄、右邊寬，不一樣！所以不能量邊寬來算，要用哪一招？"},
+   {t:"算外框", f:"24 × 16 = 384", ask:"不管邊寬，先把整塊外框算出來。"},
+   {t:"算內白", f:"18 × 11 = 198", ask:"中間白色 18 乘 11，這塊扣掉。"},
+   {t:"整塊扣白", f:"384 − 198 = 186 cm²", ask:"384 扣 198，邊框剩多少？邊寬不一樣，整塊扣白照樣行！"}]},
+ {label:"二級 3", sub:"反推下底 · 再扣白", desc:"梯形反推下底，再扣白三角形", stars:"★★★★", svg:svgD3, steps:[
+   {t:"看整圖", f:"梯形面積 210，下底沒標！", ask:"上底 12、高 14、面積 210，下底藏起來了。先找下底，還是先算白色？"},
+   {t:"公式倒著走", f:"210 × 2 ÷ 14 − 12", ask:"梯形公式 (上+下)×高÷2 倒推：先乘 2、除以高，最後扣掉上底 12。"},
+   {t:"反推下底", f:"420 ÷ 14 − 12 = 18", ask:"420÷14=30，30 再扣上底 12，下底是多少？"},
+   {t:"算白三角形", f:"18 × 14 ÷ 2 = 126", ask:"白三角形底就是剛反推的下底 18，高 14，面積多少？"},
+   {t:"整塊扣白", f:"210 − 126 = 84 cm²", ask:"梯形 210 扣白 126，鋪色剩多少？"}]},
+ {label:"二級 4", sub:"雙白三角形 · 扣兩次", desc:"平行四邊形扣兩個白三角形", stars:"★★★★", svg:svgD4, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"整塊平行四邊形裡挖了兩個白三角形，底分別是 8 和 6。它們的高跟誰一樣？"},
+   {t:"算整塊", f:"20 × 12 = 240", ask:"底 20、高 12（綠色虛線），整塊先算。"},
+   {t:"算第一個白", f:"8 × 12 ÷ 2 = 48", ask:"第一個白三角形底 8，頂點碰到上邊，高也是 12。"},
+   {t:"算第二個白", f:"6 × 12 ÷ 2 = 36", ask:"第二個底 6、高還是 12，面積多少？"},
+   {t:"整塊扣白兩次", f:"240 − 48 − 36 = 156 cm²", ask:"240 扣 48 再扣 36，鋪色剩多少？"}]},
+ {label:"二級 5", sub:"三條路 · 擠三次", desc:"三條路，搬家擠三次", stars:"★★★★", svg:svgD5, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"長方形 36×24，裡面有幾條路？直的幾條、橫的幾條？"},
+   {t:"看清楚三條路", f:"直路 2 條各寬 3，橫路寬 4", ask:"直路擠掉扣哪一邊？橫路擠掉扣哪一邊？要擠幾次？"},
+   {t:"擠掉第一條直路", f:"36 − 3 = 33", ask:"先把第一條直路擠掉，寬 36 變多少？"},
+   {t:"擠掉第二條直路", f:"33 − 3 = 30", ask:"再擠第二條直路，寬又變多少？"},
+   {t:"擠掉橫路", f:"24 − 4 = 20", ask:"最後上下擠掉橫路，高 24 變多少？"},
+   {t:"道路搬家", f:"30 × 20 = 600 m²", ask:"新長方形 30×20，鋪色面積多少？三條路擠三次！"}]},
+ {label:"二級 6", sub:"階梯反推層高", desc:"階梯總面積已知，反推層高", stars:"★★★★", svg:svgD6, steps:[
+   {t:"看整圖", f:"總面積 216，層高沒標！", ask:"三層寬 18、12、6，每層一樣高，總面積 216。層高怎麼反推？"},
+   {t:"先合併寬", f:"18 + 12 + 6 = 36", ask:"每一層面積都是寬乘層高。把三層寬先加起來，想想為什麼可以這樣合併。"},
+   {t:"反推層高", f:"216 ÷ 36 = 6 cm", ask:"總面積 216 除以合併寬 36，層高是多少？（綠色虛線那段）"},
+   {t:"驗算三層", f:"108 + 72 + 36 = 216", ask:"下層 18×6=108、中層 12×6=72、上層 6×6=36，加起來有沒有回到 216？"},
+   {t:"答案", f:"每層高 6 cm", ask:"完整念一次：寬合併 36，216÷36=6。"}]},
+ {label:"二級 7", sub:"頂點移動 · 面積不變", desc:"白三角形頂點滑動，面積不變", stars:"★★★★", svg:svgD7, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"梯形上底 14、下底 24、高 10。白三角形頂點在上底上，底是下底 24。"},
+   {t:"頂點滑一滑", f:"頂點左右滑，底和高不變", ask:"看紅色頂點滑來滑去：白三角形底 24 有變嗎？高 10 有變嗎？那面積會變嗎？"},
+   {t:"算整塊梯形", f:"(14 + 24) × 10 ÷ 2 = 190", ask:"先算整塊梯形，190 先記著。"},
+   {t:"算白三角形", f:"24 × 10 ÷ 2 = 120", ask:"頂點滑到哪裡都一樣：底 24、高 10，面積多少？"},
+   {t:"整塊扣白", f:"190 − 120 = 70 cm²", ask:"190 扣 120，鋪色剩多少？頂點移動，答案不動！"}]},
+ {label:"二級 8", sub:"小數複合 · 分開算", desc:"小數平行四邊形加三角形", stars:"★★★★", svg:svgD8, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"左邊平行四邊形、右邊三角形，數字都是小數。先切開，一塊一塊算。"},
+   {t:"紅線切開", f:"左：平行四邊形　右：三角形", ask:"沿紅線切，左邊底 6.4、高 3.5；右邊底 7.5、高 4.8。"},
+   {t:"算平行四邊形", f:"6.4 × 3.5 = 22.4", ask:"先算 64×35=2240，小數點要點在哪裡？6.4 和 3.5 各一位小數，答案兩位小數。"},
+   {t:"算三角形", f:"7.5 × 4.8 ÷ 2 = 18", ask:"7.5×4.8=36，再除以 2 是多少？"},
+   {t:"切開相加", f:"22.4 + 18 = 40.4 cm²", ask:"22.4 加 18，小數點對齊，合計多少？"}]},
+ {label:"二級 9", sub:"土地換算公頃", desc:"梯形土地扣白，答案換公頃", stars:"★★★★★", svg:svgD9, steps:[
+   {t:"看整圖", f:"單位都是公尺，先不要算！", ask:"梯形土地上底 120 公尺、下底 180 公尺、高 80 公尺，中間白色不算。最後答案要用公頃喔。"},
+   {t:"算整塊梯形", f:"(120 + 180) × 80 ÷ 2 = 12000", ask:"先算整塊，單位是平方公尺，12000 先記著。"},
+   {t:"算白三角形", f:"180 × 80 ÷ 2 = 7200", ask:"白三角形底 180、高 80，面積多少平方公尺？"},
+   {t:"整塊扣白", f:"12000 − 7200 = 4800 m²", ask:"12000 扣 7200，鋪色土地多少平方公尺？"},
+   {t:"換成公頃", f:"4800 ÷ 10000 = 0.48 公頃", ask:"1 公頃 = 10000 平方公尺。4800 不到一半，要除以多少？答案是幾公頃？"}]},
+ {label:"二級 10", sub:"重疊正方形 · 魔王題", desc:"兩個正方形重疊，扣重複", stars:"★★★★★", svg:svgD10, steps:[
+   {t:"看整圖", f:"先不要算！", ask:"邊長 10 和 7 的兩個正方形疊在一起，重疊區是 3×4。直接相加會把哪裡算兩次？"},
+   {t:"算大正方形", f:"10 × 10 = 100", ask:"先算大正方形，100 先記著。"},
+   {t:"算小正方形", f:"7 × 7 = 49", ask:"再算小正方形，49。注意紫色重疊區兩邊都算進去了。"},
+   {t:"重疊算了兩次", f:"重疊 3 × 4 = 12，要扣一次", ask:"黃色重疊區在 100 裡算一次、49 裡又算一次，所以要扣幾次？"},
+   {t:"推沒標的邊", f:"右伸 7 − 3 = 4，下伸 7 − 4 = 3", ask:"小正方形往右伸出多少？7 扣重疊寬 3。往下伸出多少？7 扣重疊高 4。"},
+   {t:"扣掉重複", f:"100 + 49 − 12 = 137 cm²", ask:"100 加 49 再扣重疊 12，總面積是多少？魔王題過關！"}]}
+];
+
 /* ================= 畫面狀態 ================= */
 var app = document.getElementById("app");
-var view = "home";           /* home | challengeHome | problem | quizPick | quizDone */
+var view = "home";           /* home | challengeHome | level2Home | problem | quizPick | quizDone */
 var cur = null, step = 0;    /* 目前題目 index 與步驟 */
-var currentSet = "base";     /* base | challenge */
+var currentSet = "base";     /* base | challenge | level2 */
 var lastStep = null;         /* 上一步編號，給搬移動畫用 */
 var quiz = null;             /* {list:[idx], pos, firstTry, tried} */
 
@@ -702,8 +978,13 @@ function renderHome(){
      + '</div>';
   h += '<button class="challengeBtn" onclick="renderChallengeHome()">'
      + '<span class="flame">★</span>'
-     + '<span class="ct"><b>挑戰題專區</b>'
+     + '<span class="ct"><b>挑戰題專區（一級）</b>'
      + '<span>進階 10 題：推邊長、反推高、重疊扣重複、邊框、階梯、不等寬十字路</span></span>'
+     + '<span class="go">›</span></button>';
+  h += '<button class="level2Btn" onclick="renderLevel2Home()">'
+     + '<span class="flame">★★</span>'
+     + '<span class="ct"><b>挑戰二級專區</b>'
+     + '<span>更難 10 題：反推兩次、三條路、頂點滑動、小數、公頃換算、重疊正方形</span></span>'
      + '<span class="go">›</span></button>';
   h += '<div class="card"><h2>三支筆規矩</h2><div class="pens">'
      + '<div class="pen"><span class="dot r"></span>紅筆：切線／搬移</div>'
@@ -731,7 +1012,7 @@ function renderChallengeHome(){
   view = "challengeHome"; quiz = null;
   var h = '<div class="wrap">';
   h += '<div class="backRow"><button class="homeBtn" onclick="renderHome()">‹ 首頁</button></div>';
-  h += '<div class="challengeHead"><h2>挑戰題專區</h2>'
+  h += '<div class="challengeHead"><h2>挑戰題專區（一級）</h2>'
      + '<p>四招都學會了嗎？這 10 題要自己推邊長、反推高，還有重疊扣重複的魔王題。'
      + '一樣點一步、秀一步，先想再點下一步。</p></div>';
   h += '<div class="challengeGrid">';
@@ -746,20 +1027,45 @@ function renderChallengeHome(){
   window.scrollTo(0,0);
 }
 
+function renderLevel2Home(){
+  view = "level2Home"; quiz = null;
+  var h = '<div class="wrap">';
+  h += '<div class="backRow"><button class="homeBtn" onclick="renderHome()">‹ 首頁</button></div>';
+  h += '<div class="level2Head"><h2>★★ 挑戰二級專區</h2>'
+     + '<p>一級太簡單？這 10 題每題都要多想一步：先推邊、反推兩次、三條路擠三次、'
+     + '頂點滑動面積不變，還有小數和公頃換算。先想清楚再點下一步。</p></div>';
+  h += '<div class="challengeGrid">';
+  LEVEL2.forEach(function(p,pi){
+    h += '<button class="probBtn" onclick="openProblem('+pi+',\'level2\')">'
+       + '<span class="tag" style="background:#991b1b">'+p.label+'</span>'
+       + '<span class="desc">'+p.desc+'</span>'
+       + '<span class="stars">'+p.stars+'</span><span class="go">›</span></button>';
+  });
+  h += '</div></div>';
+  app.innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+function currentList(){
+  return currentSet === "challenge" ? CHALLENGES
+       : currentSet === "level2" ? LEVEL2 : PROBLEMS;
+}
+
 function openProblem(pi, set){
   cur = pi; step = 0; lastStep = null;
-  currentSet = set === "challenge" ? "challenge" : "base";
+  currentSet = set === "challenge" ? "challenge" : set === "level2" ? "level2" : "base";
   view = "problem"; renderProblem();
 }
 
 function renderProblem(){
-  var list = currentSet === "challenge" ? CHALLENGES : PROBLEMS;
-  var p = list[cur], st = p.steps[step], last = step === p.steps.length - 1;
+  var p = currentList()[cur], st = p.steps[step], last = step === p.steps.length - 1;
   var isCh = currentSet === "challenge" && !quiz;
+  var isL2 = currentSet === "level2" && !quiz;
   var sub = p.sub || ("第"+["一","二","三","四"][p.move]+"招 · "+MOVES[p.move].name);
   var h = '<div class="stage">';
   h += '<div class="topbar"><button class="homeBtn" onclick="'
-     + (isCh ? "renderChallengeHome()" : "renderHome()") + '">‹ ' + (isCh ? "挑戰區" : "首頁") + '</button>'
+     + (isL2 ? "renderLevel2Home()" : isCh ? "renderChallengeHome()" : "renderHome()")
+     + '">‹ ' + (isL2 ? "二級區" : isCh ? "一級區" : "首頁") + '</button>'
      + '<div class="probName">'+p.label+'<small>'+sub+'</small></div>'
      + '<div class="stepCount">第 '+(step+1)+' / '+p.steps.length+' 步</div></div>';
   h += '<div class="dots">' + p.steps.map(function(_,i){
@@ -794,10 +1100,10 @@ function animateSlides(){
   }
 }
 function nextStep(){
-  var list = currentSet === "challenge" ? CHALLENGES : PROBLEMS;
-  var p = list[cur];
+  var p = currentList()[cur];
   if(step < p.steps.length - 1){ step++; renderProblem(); }
   else if(quiz){ quiz.pos++; if(quiz.pos < quiz.list.length) renderQuizPick(); else renderQuizDone(); }
+  else if(currentSet === "level2") renderLevel2Home();
   else if(currentSet === "challenge") renderChallengeHome();
   else renderHome();
 }
